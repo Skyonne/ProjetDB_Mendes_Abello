@@ -5,7 +5,8 @@ Groupe : Baptiste MENDES et Charles ABELLO
 
 ## 1. MCD
 
-<img src="mcd.png" alt="Capture du MCD">
+<img width="1119" height="627" alt="MCDng" src="https://github.com/user-attachments/assets/220e7094-248e-4cca-a069-413105ebc431" />
+
 
 Fichier source Looping : MCD_CTF_MENDES_ABELLO.loo
 
