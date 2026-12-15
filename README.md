@@ -72,18 +72,18 @@ Les règles suivantes doivent être garanties par les cardinalités, les contrai
 
 ## MLD
 
-PAYS = (code_pays CHAR(2), nom_pays VARCHAR(50));
-DOMAINE = (nom_domaine VARCHAR(50));
-PARTICIPANT = (id_participant COUNTER, pseudo VARCHAR(50), email VARCHAR(100), mdp_hash CHAR(64), date_inscription DATE, #code_pays*);
-JOUEUR = (id_joueur COUNTER, #id_participant);
-ORGANISATEUR = (id_organisateur COUNTER, #id_participant);
-EQUIPE = (id_equipe COUNTER, nom_equipe VARCHAR(50), date_creation DATE, #id_joueur);
-EVENEMENT = (id_evenement COUNTER, nom_evenement VARCHAR(50), description TEXT, date_heure_debut DATETIME, date_heure_fin DATETIME, #id_organisateur);
-EPREUVE = (id_epreuve COUNTER, titre VARCHAR(50), enonce TEXT, difficulte VARCHAR(50), points INT, flag_hash CHAR(64), #nom_domaine, #id_organisateur, #id_evenement);
-INDICE = (id_indice COUNTER, texte TEXT, cout INT, #id_epreuve);
-INSCRIPTION = (id_inscription COUNTER, date_inscription_evt DATETIME, #id_evenement, #id_equipe);
-SOUMISSION = (id_soumission COUNTER, date_heure_soumission DATETIME, flag_propose VARCHAR(255), est_valide LOGICAL, #id_epreuve, #id_inscription, #id_joueur);
-APPARTENIR = (#id_joueur, date_adhesion DATE, #id_equipe);
-DISQUALIFIER = (#id_inscription, motif TEXT, date_disqualif DATETIME, #id_organisateur);
+-PAYS = (code_pays CHAR(2), nom_pays VARCHAR(50));
+-DOMAINE = (nom_domaine VARCHAR(50));
+-PARTICIPANT = (id_participant COUNTER, pseudo VARCHAR(50), email VARCHAR(100), mdp_hash CHAR(64), date_inscription DATE, #code_pays*);
+-JOUEUR = (id_joueur COUNTER, #id_participant);
+-ORGANISATEUR = (id_organisateur COUNTER, #id_participant);
+-EQUIPE = (id_equipe COUNTER, nom_equipe VARCHAR(50), date_creation DATE, #id_joueur);
+-EVENEMENT = (id_evenement COUNTER, nom_evenement VARCHAR(50), description TEXT, date_heure_debut DATETIME, date_heure_fin DATETIME, #id_organisateur);
+-EPREUVE = (id_epreuve COUNTER, titre VARCHAR(50), enonce TEXT, difficulte VARCHAR(50), points INT, flag_hash CHAR(64), #nom_domaine, #id_organisateur, #id_evenement);
+-INDICE = (id_indice COUNTER, texte TEXT, cout INT, #id_epreuve);
+-INSCRIPTION = (id_inscription COUNTER, date_inscription_evt DATETIME, #id_evenement, #id_equipe);
+-SOUMISSION = (id_soumission COUNTER, date_heure_soumission DATETIME, flag_propose VARCHAR(255), est_valide LOGICAL, #id_epreuve, #id_inscription, #id_joueur);
+-APPARTENIR = (#id_joueur, date_adhesion DATE, #id_equipe);
+-DISQUALIFIER = (#id_inscription, motif TEXT, date_disqualif DATETIME, #id_organisateur);
 DEBLOQUER = (#id_indice, #id_inscription, date_deblocage DATETIME);
 
