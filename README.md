@@ -91,3 +91,27 @@ Les règles suivantes doivent être garanties par les cardinalités, les contrai
 - **DISQUALIFIER** = (#id_inscription, motif TEXT, date_disqualif DATETIME, #id_organisateur);
 - **DEBLOQUER** = (#id_indice, #id_inscription, date_deblocage DATETIME);
 
+## MPD
+
+### Règles garanties par le MPD
+
+Certaines règles métier n'apparaissent pas dans le MLD. Nous avons pu les garantir directement en SQL :
+
+- **Une équipe ne peut pas s'inscrire deux fois au même événement** : `UNIQUE(id_evenement, id_equipe)` dans INSCRIPTION.
+- **La difficulté est limitée à trois valeurs** : `CHECK(difficulte IN ('facile', 'moyen', 'difficile'))` dans EPREUVE.
+- **Un événement se termine après son début** : `CHECK(date_heure_fin > date_heure_debut)` dans EVENEMENT.
+- **Les points sont positifs et le coût d'un indice n'est pas négatif** : `CHECK(points > 0)` dans EPREUVE et `CHECK(cout >= 0)` dans INDICE.
+- **Le pseudo, l'email et le nom d'équipe sont uniques** : `UNIQUE` sur chacune de ces colonnes.
+- **Un participant ne peut pas avoir deux fois le même rôle** : `UNIQUE(id_participant)` dans JOUEUR et dans ORGANISATEUR.
+- **Les informations indispensables sont obligatoires** : `NOT NULL` sur toutes les colonnes, sauf le pays du participant et la description d'un événement, qui sont facultatifs.
+
+### Règles NON garanties par le MPD
+
+Ces règles portent sur plusieurs lignes ou plusieurs tables. Les contraintes `UNIQUE` et `CHECK` utilisées ici ne permettent pas de les vérifier :
+
+- un participant est soit joueur, soit organisateur, mais jamais les deux ;
+- une équipe compte entre 1 et 5 joueurs ;
+- le capitaine est membre de l'équipe qu'il dirige ;
+- une soumission concerne une épreuve de l'événement auquel l'équipe est inscrite, est faite par un membre de l'équipe et a lieu pendant l'événement ;
+- un indice débloqué appartient à une épreuve de l'événement associé à l'inscription.
+
