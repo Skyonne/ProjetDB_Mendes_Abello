@@ -68,10 +68,6 @@ Les règles suivantes doivent être garanties par les cardinalités, les contrai
 - La difficulté d'une épreuve est limitée à trois valeurs : facile, moyen ou difficile.
 - Le mot de passe et le flag attendu sont stockés sous forme hachée. Le pays du participant reste facultatif.
 
-# Partie 2:
-
-## MLD
-
 # Partie 2 :
 
 ## MLD
